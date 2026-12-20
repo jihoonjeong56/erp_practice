@@ -9,6 +9,7 @@
 INSERT INTO users (username, password, name, email, role, status, created_at, updated_at)
 VALUES
     -- 관리자
+--    admin password123
     ('admin',
      '$2b$10$89KmBhYrOqDKWpzRKkzS4Oq03JInoJKP4LcedYZzWA4Uc.x//Gm7m',
      '관리자',

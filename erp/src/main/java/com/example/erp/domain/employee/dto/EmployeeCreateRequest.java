@@ -2,6 +2,7 @@ package com.example.erp.domain.employee.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -21,12 +22,12 @@ public class EmployeeCreateRequest {
 
     private String phone;
 
-    @NotBlank(message = "부서는 필수 입니다.")
+    @NotNull(message = "부서는 필수 입니다.")
     private Long deptId;
 
-    @NotBlank(message = "직급은 필수 입니다.")
+    @NotNull(message = "직급은 필수 입니다.")
     private Long positionId;
 
-    @NotBlank(message = "입사일은 필수입니다.")
+    @NotNull(message = "입사일은 필수입니다.")
     private LocalDateTime hireDate;
 }

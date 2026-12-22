@@ -55,7 +55,7 @@ public class StockService {
         stockHistoryRepository.save(StockHistory.builder()
                         .item(stock.getItem())
                         .txType(type)
-                        .quantity(stock.getQuantity())
+                        .quantity(amount)
                         .afterQuantity(stock.getQuantity())
                         .memo(request.getMemo())
                         .processedBy(username)

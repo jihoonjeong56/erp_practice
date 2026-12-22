@@ -8,6 +8,7 @@ import DepartmentPage from "../pages/department/DepartmentPage";
 import EmployeePage from "../pages/employee/EmployeePage";
 import PositionPage from "../pages/position/PositionPage";
 import InventoryPage from "../pages/inventory/InventoryPage";
+import CodePage from "../pages/code/CodePage";
 
 export default function index() {
   return (
@@ -25,6 +26,7 @@ export default function index() {
             <Route path="/employees" element={<EmployeePage />} />
             <Route path="/positions" element={<PositionPage />} />
             <Route path="/inventory" element={<InventoryPage />} />
+            <Route path="/codes" element={<CodePage />} />
             <Route path="/orders" element={<div>발주 관리(준비중)</div>} />
             <Route path="/production" element={<div>생산 관리(준비중)</div>} />
           </Route>

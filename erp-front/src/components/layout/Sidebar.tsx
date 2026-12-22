@@ -6,6 +6,7 @@ import {
   StarIcon,
   UserIcon,
   WrenchScrewdriverIcon,
+  TagIcon,
 } from "@heroicons/react/24/outline";
 import { NavLink } from "react-router-dom";
 
@@ -15,6 +16,7 @@ const menus = [
   { label: "부서 관리", path: "/departments", icon: BuildingOfficeIcon },
   { label: "직급 관리", path: "/positions", icon: StarIcon },
   { label: "재고 관리", path: "/inventory", icon: CubeIcon },
+  { label: "공통 코드", path: "/codes", icon: TagIcon },
   { label: "발주 관리", path: "/orders", icon: ClipboardDocumentListIcon },
   { label: "생산 관리", path: "/production", icon: WrenchScrewdriverIcon },
 ];
@@ -23,8 +25,8 @@ export default function Sidebar() {
   return (
     <aside className="w-60 min-h-screen bg-gray-900 text-white flex flex-col">
       {/* 로고 */}
-      <div className="h-16 flex items-center justify-center border-d border-gray-700">
-        <span className="text-x1 font-bold text-indigo-400">ERP System</span>
+      <div className="h-16 flex items-center justify-center border-b border-gray-700">
+        <span className="text-xl font-bold text-indigo-400">ERP System</span>
       </div>
       {/* 메뉴 */}
       <nav className="flex-1 px-3 py-4 space-y-1">

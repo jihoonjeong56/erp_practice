@@ -44,7 +44,14 @@ public enum ErrorCode {
 
     /*재고*/
     STOCK_NOT_FOUND(HttpStatus.NOT_FOUND, "S001", "재고 정보를 찾을 수 없습니다."),
-    INSUFFICIENT_STOCK(HttpStatus.BAD_REQUEST, "S002", "재고가 부족합니다.");
+    INSUFFICIENT_STOCK(HttpStatus.BAD_REQUEST, "S002", "재고가 부족합니다."),
+
+    /*발주*/
+    ORDER_NOT_FOUND(HttpStatus.NOT_FOUND, "O001", "발주를 찾을 수 없습니다."),
+    INVALID_ORDER_STATUS(HttpStatus.CONFLICT, "O002", "현재 상태에서 처리할 수 없는 작업입니다."),
+    CANNOT_APPROVE_OWN_ORDER(HttpStatus.FORBIDDEN,"O003", "본인이 작성한 발주는 승인할 수 없습니다."),
+    ORDER_ITEM_REQUIRED(HttpStatus.BAD_REQUEST, "O004", "발주 품목이 없습니다."),
+    REJECT_REASON_REQUIRED(HttpStatus.BAD_REQUEST, "O005", "반려 사유는 필수입니다.");
 
     private final HttpStatus httpStatus;
     private final String code;

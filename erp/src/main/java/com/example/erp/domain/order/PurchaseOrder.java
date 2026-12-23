@@ -10,7 +10,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -127,7 +126,7 @@ public class PurchaseOrder {
 
     /*내부 검증*/
     public void requireTransition(OrderStatus next){
-        if(!status.canTransition(next)){
+        if(!status.canTransitionTo(next)){
             throw new BusinessException(ErrorCode.INVALID_ORDER_STATUS);
         }
     }

@@ -16,7 +16,7 @@ public enum OrderStatus {
             CANCELLED, EnumSet.noneOf(OrderStatus.class)
     );
 
-    public boolean canTransition(OrderStatus next){
+    public boolean canTransitionTo(OrderStatus next){
         return ALLOWED.get(this).contains(next);
     }
 }

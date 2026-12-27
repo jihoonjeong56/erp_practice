@@ -71,6 +71,70 @@ class PurchaseOrderTest {
         assertThat(order.getStatus()).isEqualTo(OrderStatus.COMPLETED);
     }
 
-    
+    @Test
+    @DisplayName("품목이 없으면 제출할 수 없다.")
+    void submitWithoutItems(){
+        PurchaseOrder order = PurchaseOrder.builder()
+                .orderNo("PO-20261222-001").supplierName("한빛철강")
+                .orderedBy("manager01")
+                .build();
+        assertError(order::submit, ErrorCode.ORDER_ITEM_REQUIRED);
+    }
+
+    @Test
+    @DisplayName("작성자 본인은 승인할 수 없다")
+    void cannotApproveOwnOrder() {
+        PurchaseOrder order = draftOrder();
+        order.submit();
+
+        assertError(() -> order.approve("manager01"), ErrorCode.CANNOT_APPROVE_OWN_ORDER);
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
+    }
+
+    @Test
+    @DisplayName("반려는 사유가 필수다")
+    void rejectRequiresReason() {
+        PurchaseOrder order = draftOrder();
+        order.submit();
+
+        assertError(() -> order.reject("admin", " "), ErrorCode.REJECT_REASON_REQUIRED);
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
+    }
+
+    @Test
+    @DisplayName("반려 후 재작성 하려면 사유가 지워지고 다시 제출할 수 있따.")
+    void rejectThenReopen(){
+        PurchaseOrder order = draftOrder();
+        order.submit();
+        order.reject("admin", "수량 재확인 필요");
+        assertThat(order.getRejectReason()).isEqualTo("수량 재확인 필요");
+
+        order.reopen();
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.DRAFT);
+        assertThat(order.getRejectReason()).isNull();
+
+        order.submit();
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
+    }
+
+    @Test
+    @DisplayName("승인된 발주는 취소할 수 없고, DRAFT가 아니면  품목을 바꿀 수 없다.")
+    void invalidOperations(){
+        PurchaseOrder order = draftOrder();
+        order.submit();
+        order.approve("admin");
+
+        assertError(order::cancel, ErrorCode.INVALID_ORDER_STATUS);
+        assertError(() -> order.addItem(item(), 10, 100), ErrorCode.INVALID_ORDER_STATUS);
+    }
+
+    @Test
+    @DisplayName("수량이 0 이하ㅁ이면 품목을 추가할 수 없다.")
+    void invalidQuantity(){
+        PurchaseOrder order = draftOrder();
+
+        assertError(() -> order.addItem(item(), 0, 100), ErrorCode.INVALID_INPUT);
+    }
+
 
 }

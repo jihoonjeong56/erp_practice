@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "purchase_order_status_history")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class PurchaseOderStatusHistory extends BaseTimeEntity {
+public class PurchaseOrderStatusHistory extends BaseTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,7 +36,7 @@ public class PurchaseOderStatusHistory extends BaseTimeEntity {
     private String reason;
 
     @Builder
-    public PurchaseOderStatusHistory(PurchaseOrder order, OrderStatus fromStatus, OrderStatus toStatus, String changedBy, String reason) {
+    public PurchaseOrderStatusHistory(PurchaseOrder order, OrderStatus fromStatus, OrderStatus toStatus, String changedBy, String reason) {
         this.order = order;
         this.fromStatus = fromStatus;
         this.toStatus = toStatus;

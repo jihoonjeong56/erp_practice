@@ -3,6 +3,7 @@ package com.example.erp.domain.order;
 
 import com.example.erp.common.exception.BusinessException;
 import com.example.erp.common.response.ErrorCode;
+import com.example.erp.common.utils.BaseTimeEntity;
 import com.example.erp.domain.item.Item;
 import jakarta.persistence.*;
 import lombok.Builder;
@@ -18,7 +19,7 @@ import java.util.List;
 @Table(name = "Purchase_order")
 @Getter
 @NoArgsConstructor
-public class PurchaseOrder {
+public class PurchaseOrder extends BaseTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

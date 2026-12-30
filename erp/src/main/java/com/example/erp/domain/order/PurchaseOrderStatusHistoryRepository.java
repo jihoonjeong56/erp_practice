@@ -1,6 +1,5 @@
-package com.example.erp.domain.order.repository;
+package com.example.erp.domain.order;
 
-import com.example.erp.domain.order.PurchaseOrderStatusHistory;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
